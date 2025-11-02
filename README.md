@@ -72,6 +72,50 @@ Example:
 
 4.Error Handling: Skips malformed or empty responses safely.
 
+
+
+⚠️ Edge Cases Handled->
+
+1.API Rate Limits (HTTP 429): Backoff and retry after delay.
+
+2.Network Interruptions: Automatic reconnection and resume from checkpoint.
+
+3.Malformed Responses: Skips invalid JSON safely with detailed logging.
+
+4.Pagination Edge: Properly stops when isLast flag from Jira API is true.
+
+5.Empty Fields: Gracefully handles missing comments, descriptions, or metadata.
+
+
+
+
+🧮 Optimization Decisions->
+
+1.Implemented rate limiting to avoid hitting Jira’s API threshold.
+
+2.Checkpointing system ensures resumability and prevents redundant re-fetching.
+
+3.Lazy file writes to reduce I/O overhead.
+
+4.Progress logging every 50 issues for monitoring long scrapes.
+
+
+
+
+🚀 Potential Future Improvements->
+
+1.Parallelize scraping with task queues and adaptive throttling.
+
+2.Add Docker support for portable deployment.
+
+3.Integrate with Kafka or BigQuery for large-scale storage.
+
+4.Add data deduplication & validation layers for better dataset quality.
+
+5.Introduce streaming transformer for real-time ingestion.
+
+
+
 🧠 Tools Used->
 
 1.Node.js for scripting
@@ -81,3 +125,4 @@ Example:
 3.File System (fs) for checkpointing
 
 4.JSONL format for LLM compatibility
+
